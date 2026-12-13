@@ -1,35 +1,20 @@
-# File Transfer System (Python)
+# File Transfer System
 
-A simple file transfer system built using Python and Flask that allows users to send files over the internet using a generated link.
+A small app that receives a file from someone over the web. You run it, share the page link, and the file they upload is saved on your machine. A window on screen logs each upload and reads it out loud when a file arrives.
 
-## Features
+Built with Python, Flask and PyQt5.
 
-- Upload files through a web interface
-- Receive files directly on the system
-- Progress tracking during upload
-- Username-based file organization
-- Basic duplicate file handling
+## How to run
 
-## Tech Stack
+Install the dependencies, then start the app:
 
-- Python (Flask)
-- HTML, CSS, JavaScript
-- Local file system storage
+```
+pip install flask pyqt5 pyttsx3 pygame
+python app.py
+```
 
-## How It Works
+The Flask page runs on port 5000, so the link you share is your machine's address at that port.
 
-1. User generates a link
-2. Shares the link with another user
-3. The other user uploads the file
-4. File is received and stored on the system
+## Where files go
 
-## Status
-
-This is an initial version. Improvements and new features will be added in future updates.
-
-## Future Improvements
-
-- File size validation
-- Secure links
-- File expiry system
-- Better UI and performance
+Files are saved to `uploads/<their name>/`, next to `app.py`. Uploads up to 20 GB are accepted, and a file with the same name is kept as `name (2).ext` instead of being overwritten.
